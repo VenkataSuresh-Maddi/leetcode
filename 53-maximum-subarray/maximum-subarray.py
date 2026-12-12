@@ -4,8 +4,9 @@ class Solution(object):
         :type nums: List[int]
         :rtype: int
         """
-        dp = [0]*len(nums)
-        dp[0] = nums[0]
+        cur = nums[0]
+        best = nums[0]
         for i in range(1,len(nums)):
-            dp[i] = max(nums[i],dp[i-1]+nums[i])
-        return max(dp)
+            cur = max(nums[i],cur+nums[i])
+            best = max(cur,best)
+        return best 
